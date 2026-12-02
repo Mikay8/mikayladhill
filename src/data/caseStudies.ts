@@ -1,4 +1,12 @@
 import { presntWireframes } from './presntWireframes';
+import {
+  CRRNT_COVER,
+  CRRNT_COVER_COMPACT,
+  CRRNT_SCREEN_FEED,
+  CRRNT_SCREEN_LISTEN,
+  CRRNT_SCREEN_STORY,
+  CRRNT_SCREEN_STREAK,
+} from './crrntShots';
 
 // Case study content. Images live in /public/case-studies/<slug>/ — leave `src`
 // undefined to show a labeled placeholder frame until the file exists.
@@ -104,6 +112,7 @@ export interface CaseStudy {
   stackLabel?: string; // meta label for `stack`, defaults to 'Stack'
   github?: string;
   live?: string;
+  appStore?: string; // App Store listing URL for shipped iOS apps
   cover: Shot;
   problem: {
     headline: string;
@@ -138,31 +147,33 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'crrnt',
     title: 'CRRNT',
-    kind: 'Mobile app',
+    kind: 'iOS app · App Store',
     years: '2026 → now',
     blurb:
-      'A finance-meets-pop-culture news app for young adults. Every trending story comes with what it means for you, your wallet, and the stock it moves, plus audio playback.',
+      'Live on the App Store: a news app that explains how the day\'s trending stories affect a regular person\'s wallet. Every story lands in 3 bullets, with audio, a stock angle only when one is real, and a 7-day shelf life.',
     role: 'Product design + engineering',
-    timeline: 'Apr 2026 → now',
-    platform: 'iOS / Android / Web',
+    timeline: 'Apr 2026 → now · shipped Dec 2026',
+    platform: 'iOS (App Store) / Web',
     stack: ['React Native', 'FastAPI', 'Claude'],
     github: 'https://github.com/Mikay8/CRRNT',
-    live: 'https://web-production-a1d60.up.railway.app',
-    cover: { label: 'CRRNT cover image', caption: 'crrnt-cover.jpg', src: '/case-studies/crrnt/cover.jpg',
-      compactSrc: '/case-studies/crrnt/cover-compact.jpg',
+    live: 'https://www.crrnt-news.com',
+    appStore: 'https://apps.apple.com/us/app/crrnt-trending-news-stocks/id6827399861',
+    cover: { label: 'CRRNT cover image', caption: 'crrnt-cover.jpg', src: CRRNT_COVER,
+      compactSrc: CRRNT_COVER_COMPACT,
     },
     problem: {
-      headline: 'Young adults see the headline, but never what it means for them.',
+      headline: 'People see the headline, but never what it means for them.',
       highlight: 'what it means for them',
       body: [
         'Trending news shows up in a feed with no context. Finding out whether a story touches your rent, your job, or the stocks you hold means jumping between a news app, a brokerage, and a search engine, and most people never make the jump.',
-        'CRRNT pairs every story across Celebrity, Entertainment, Tech, Government, Sports, Business, Science, World, and Health with a plain-language summary, a personal and financial impact read, the stock it moves, and audio for when you can\'t look at a screen.',
+        'CRRNT is built for everyone, not a niche: each day\'s stories across Celebrity, Tech, Government, Sports, Business, Science, World, and Health are rewritten as 3 plain-language bullets — what happened, the context, and the payoff — with tappable explainers for unfamiliar terms, a wallet-impact read, the stock it moves when one is genuinely tied, and audio for when you can\'t look at a screen.',
       ],
       goals: [
         'Every story answers "how does it affect me?" and "what does it do to my wallet?"',
         'Only tie a story to a stock when one is genuinely related, and say so when none is',
         'Keep the feed current: stories expire after seven days',
         'Every story works hands-free through audio',
+        'No account, no paywall: open it and read',
       ],
     },
     wireframes: [
@@ -172,9 +183,10 @@ export const caseStudies: CaseStudy[] = [
     ],
     wireframeDemo: '/case-studies/crrnt/lofi-prototype.html',
     screens: [
-      { label: 'Feed', caption: 'Feed: category filter + story cards', src: '/case-studies/crrnt/feed.jpg' },
-      { label: 'Story detail', caption: 'Story detail + audio', src: '/case-studies/crrnt/story.jpg' },
-      { label: 'Impact', caption: 'How does it affect me? + wallet impact', src: '/case-studies/crrnt/impact.jpg' },
+      { label: 'Feed', caption: 'App Store screenshot: trending news & stocks', src: CRRNT_SCREEN_FEED },
+      { label: 'Story detail', caption: 'App Store screenshot: the story in 3 bullets', src: CRRNT_SCREEN_STORY },
+      { label: 'Listen', caption: 'App Store screenshot: listen to the news', src: CRRNT_SCREEN_LISTEN },
+      { label: 'Streak', caption: 'App Store screenshot: keep your streak', src: CRRNT_SCREEN_STREAK },
     ],
     brand: {
       mark: 'crrnt',
@@ -207,8 +219,33 @@ export const caseStudies: CaseStudy[] = [
     prototype: {
       headline: 'Tap through it.',
       body: 'A React recreation of the CRRNT feed and story screens. Filter by category, open a story, switch the chart range, and hit play on the audio.',
-      note: 'Stories and prices shown are sample data.',
+      note: 'Stories and prices shown are sample data. The shipped app is on the App Store.',
       demo: 'crrnt',
+    },
+    results: {
+      score: 'v1.0',
+      scoreLabel: 'live on the App Store',
+      intro:
+        'CRRNT shipped to the App Store on December 2, 2026 — designed, built, and operated solo, from the ingestion pipeline to the review submission.',
+      findings: [
+        {
+          title: 'Shipped through App Review',
+          body: 'The first submission was rejected under Guideline 2.1: reviewers hit a loading screen that never resolved. The root cause was a missing request timeout in the API client — a stalled connection spun forever. A 15-second abort timeout, a TestFlight build for the review team, and a screen recording of the full flow got v1.0 approved and released.',
+        },
+        {
+          title: 'Guest-only by design',
+          body: 'There is no account and no paywall. Personalization (a short first-run quiz) and reading streaks live entirely on the device, saves download to the phone, and the server only ever sees anonymous usage counts.',
+        },
+        {
+          title: 'A pipeline that runs itself',
+          body: 'Every morning at 6 AM ET the backend ingests publisher feeds, ranks and dedupes stories with Claude, writes the 3-bullet summaries, generates audio, and picks the Morning Edition push — about $0.01 of AI and audio cost per story.',
+        },
+      ],
+      next: [
+        'v1.0.1: App Store search tuning (keyword rework + in-app rating prompt)',
+        'Grow the daily habit: streaks, Morning Edition, and shareable story cards',
+        'Watch retention against the launch gates before adding any paid tier',
+      ],
     },
   },
   {

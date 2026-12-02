@@ -173,7 +173,7 @@ export function Results({ r }: { r: R }) {
   return (
     <div className="rs-results" data-reveal>
       <div className="rs-score-big">
-        <strong>{r.score}<small>/10</small></strong>
+        <strong>{r.score}{/^\d/.test(r.score) && <small>/10</small>}</strong>
         <span>{r.scoreLabel}</span>
         <p>{r.intro}</p>
       </div>
