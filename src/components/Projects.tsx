@@ -3,7 +3,6 @@ import './Projects.css';
 import projects from '../data/projects.json';
 import { caseStudies, caseSections } from '../data/caseStudies';
 import { ImageSlot, Window } from './ImageSlot';
-import WeatherBotWidget from './WeatherBotWidget';
 
 // Projects without a detail page still get a card.
 const otherProjects = projects.filter((p) => !caseStudies.some((c) => c.slug === p.id));
@@ -56,11 +55,7 @@ export default function Projects() {
           {otherProjects.map((p, i) => (
             <Window key={p.id} title={`~/projects/${p.id}`} className="cs-card">
               <div className="cs-cover cs-cover-dark">
-                {p.id === 'weatherbot' ? (
-                  <div className="cs-embed"><WeatherBotWidget /></div>
-                ) : (
-                  <span className="pd">// screenshots coming soon</span>
-                )}
+                <span className="pd">// screenshots coming soon</span>
               </div>
               <div className="cs-info">
                 <div className="cs-meta">
