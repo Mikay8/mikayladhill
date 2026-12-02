@@ -36,7 +36,7 @@ export default function Projects() {
                   {c.stack.slice(0, 4).map((s) => <span key={s} className="cs-tag-stack">{s}</span>)}
                   {caseSections(c).filter((s) => s.id === 'problem' || s.id === 'prototype').map((s) => (
                     <Link key={s.id} to={`/projects/${c.slug}#${s.id}`}>
-                      {s.id === 'prototype' && c.prototype.demo !== 'video' ? `live ${s.label}` : s.label}
+                      {s.id === 'prototype' && (c.prototype.demo === 'iframe' || c.prototype.demo === 'crrnt') ? `live ${s.label}` : s.label}
                     </Link>
                   ))}
                 </div>

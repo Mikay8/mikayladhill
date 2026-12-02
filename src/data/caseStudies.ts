@@ -128,7 +128,7 @@ export interface CaseStudy {
     headline: string;
     body: string;
     note?: string;
-    demo: 'crrnt' | 'iframe' | 'video';
+    demo: 'crrnt' | 'iframe' | 'video' | 'none';
     video?: string; // YouTube id for demo: 'video'
   };
   results?: Results; // adds a results section after the prototype
@@ -223,7 +223,6 @@ export const caseStudies: CaseStudy[] = [
     platform: 'Web / iOS / Android',
     stack: ['React Native', 'Express', 'Supabase'],
     github: 'https://github.com/Mikay8/Presnt',
-    live: 'https://www.presnt.link',
     cover: {
       label: 'Presnt cover image',
       caption: 'presnt-cover.jpg',
@@ -332,9 +331,10 @@ export const caseStudies: CaseStudy[] = [
       { sample: 'Tap a name to toggle', spec: 'md · 15', size: 15, weight: 400, font: 'Space Grotesk' },
     ],
     prototype: {
-      headline: 'Try the live site.',
-      body: 'Presnt is deployed. Hit “Try a demo” to explore it as an admin or a member, no account needed, right here or in a new tab.',
-      demo: 'iframe',
+      headline: 'Walk through it.',
+      body: 'Presnt ran as a live demo at presnt.link, open to anyone as an admin or a member with no account needed. The hosted demo is retired, but the full product is documented above — wireframes, brand exploration, and high-fidelity screens for every role. The code is on GitHub.',
+      note: 'Hosted demo retired December 2026; the screens above are from the live build.',
+      demo: 'none',
     },
   },
   {
