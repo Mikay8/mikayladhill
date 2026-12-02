@@ -13,7 +13,6 @@ export const services: ServiceLink[] = [
     url: 'https://api-server-production-1079.up.railway.app/admin/dashboard',
   },
   { project: 'cards-mikayla', service: 'App', url: 'https://cards-mikayla-production.up.railway.app' },
-  { project: 'presnt', service: 'App', url: 'https://www.presnt.link' },
 ];
 
 export const RAILWAY_USAGE_URL = 'https://railway.com/dashboard';

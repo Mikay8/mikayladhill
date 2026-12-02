@@ -167,7 +167,7 @@ export default function CaseStudy() {
 
         <div className="csp-ctas">
           <a href="#prototype" className="csp-btn csp-btn-dark">
-            {{ iframe: 'see it live ↓', video: 'watch the walkthrough ↓', crrnt: 'try the prototype ↓' }[c.prototype.demo]}
+            {{ iframe: 'see it live ↓', video: 'watch the walkthrough ↓', crrnt: 'try the prototype ↓', none: 'see the screens ↓' }[c.prototype.demo]}
           </a>
           {c.github && (
             <a href={c.github} target="_blank" rel="noopener noreferrer" className="csp-btn">github →</a>
@@ -298,7 +298,7 @@ export default function CaseStudy() {
           <SecHead
             n={num('prototype')}
             cmd={`./${c.slug} --demo`}
-            tag={{ iframe: 'live build', video: 'prototype walkthrough', crrnt: 'interactive prototype' }[c.prototype.demo]}
+            tag={{ iframe: 'live build', video: 'prototype walkthrough', crrnt: 'interactive prototype', none: 'retired demo' }[c.prototype.demo]}
           />
           <div className={`csp-proto ${wideDemo ? 'csp-proto-wide' : ''}`}>
             <div className="csp-proto-copy">
