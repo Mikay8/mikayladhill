@@ -41,7 +41,9 @@ export default function Projects() {
                   ))}
                 </div>
                 <div className="cs-actions">
-                  {c.live ? (
+                  {c.appStore ? (
+                    <a href={c.appStore} target="_blank" rel="noopener noreferrer" className="cs-ext">App Store ↗</a>
+                  ) : c.live ? (
                     <a href={c.live} target="_blank" rel="noopener noreferrer" className="cs-ext">live site</a>
                   ) : c.github ? (
                     <a href={c.github} target="_blank" rel="noopener noreferrer" className="cs-ext">github</a>

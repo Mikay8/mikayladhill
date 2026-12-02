@@ -166,7 +166,10 @@ export default function CaseStudy() {
         </dl>
 
         <div className="csp-ctas">
-          <a href="#prototype" className="csp-btn csp-btn-dark">
+          {c.appStore && (
+            <a href={c.appStore} target="_blank" rel="noopener noreferrer" className="csp-btn csp-btn-dark">download on the App Store →</a>
+          )}
+          <a href="#prototype" className={c.appStore ? 'csp-btn' : 'csp-btn csp-btn-dark'}>
             {{ iframe: 'see it live ↓', video: 'watch the walkthrough ↓', crrnt: 'try the prototype ↓', none: 'see the screens ↓' }[c.prototype.demo]}
           </a>
           {c.github && (
